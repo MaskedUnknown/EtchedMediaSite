@@ -15,7 +15,7 @@ export const sanitizeInput = (text) => {
 
 // 2. Origin Check (Ensures payment/critical widgets only proceed on your allowed domain)
 export const isSecureOrigin = () => {
-    const allowedOrigins = ['localhost', 'https://etchedmediasite.netlify.app/'];
+    const allowedOrigins = ['localhost', '127.0.0.1', 'etchedmediasite.netlify.app'];
     const currentHostname = window.location.hostname;
 
     return allowedOrigins.includes(currentHostname);
