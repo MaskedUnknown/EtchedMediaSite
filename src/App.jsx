@@ -1,21 +1,41 @@
-﻿import React, { useState } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { WindowContainer } from './components/WindowContainer';
 import { DynamicButton } from './components/DynamicButton';
 import { PortfolioGrid } from './components/PortfolioGrid';
-import { setSoundSystemState, playSound } from './services/audio'; // Integrated sound engine declarations
+import { setSoundSystemState, playSound } from './services/audio';
 import './App.css';
-import imagelink from './assets/240.png'
+import imagelink from './assets/240.png';
 
 function App() {
-    // ── 🎯 STATE ENGINE MATRIX ──
+    // ── STATE ENGINE MATRIX ──
     const [currentTheme, setCurrentTheme] = useState('dark');
     const [isShopOpen, setIsShopOpen] = useState(true);
     const [isPortfolioOpen, setIsPortfolioOpen] = useState(true);
     const [activeWindow, setActiveWindow] = useState('portfolio');
     const [rootLightboxMedia, setRootLightboxMedia] = useState(null);
-
-    // Track the master HUD audio configuration state setting
     const [audioMuted, setAudioMuted] = useState(false);
+    const [reward, setReward] = useState(null);
+
+    useEffect(() => {
+        const params = new URLSearchParams(window.location.search);
+        const sessionId = params.get('session_id');
+        const fileKey = params.get('file') || 'arachnid';
+
+        if (!sessionId) return;
+
+        fetch(`/.netlify/functions/download?mode=verify&file=${fileKey}&session_id=${sessionId}`)
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data) => {
+                if (data?.verified) {
+                    setReward(data);
+                    window.history.replaceState({}, '', window.location.pathname);
+                    const link = document.createElement('a');
+                    link.href = data.downloadUrl;
+                    link.click();
+                }
+            });
+    }, []);
+
 
     const toggleTheme = () => {
         playSound.click(); // Trigger acoustic feedback click
@@ -182,9 +202,39 @@ function App() {
                     </div>
                 </div>
             )}
-
+            {/* SUPPORTER PACK DELIVERABLE & DISCORD ACCESS WINDOW */}
+            {reward && (
+                <WindowContainer
+                    title="Supporter Pack Unlocked"
+                    isActive={true}
+                    defaultPosition={{ x: 320, y: 160 }}
+                    width="460px"
+                    height="320px"
+                    onClose={() => {
+                        playSound.close();
+                        setReward(null);
+                    }}
+                >
+                    <div className="about-terminal-layout" style={{ gap: '14px' }}>
+                        <div className="about-profile-hero">
+                            <h3>Thank You for Supporting!</h3>
+                            <span className="profile-subtitle-tag">Your artwork download has started automatically.</span>
+                        </div>
+                        <DynamicButton
+                            variant="primary"
+                            showBlobs={true}
+                            onClick={() => window.open(reward.discordUrl, '_blank', 'noopener,noreferrer')}
+                        >
+                            Join Official Discord Server
+                        </DynamicButton>
+                        <a href={reward.downloadUrl} style={{ fontSize: '0.85rem', textAlign: 'center' }}>
+                            Click here to redownload file if it didn&apos;t start
+                        </a>
+                    </div>
+                </WindowContainer>
+            )}
         </div>
     );
 }
-
 export default App;
+

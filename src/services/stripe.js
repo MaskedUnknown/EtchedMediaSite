@@ -12,8 +12,8 @@ const STRIPE_PUBLISHABLE_KEY = 'pk_test_replace_with_your_actual_key';
  * In a standard setup, you generate these directly in your Stripe Dashboard.
  */
 const PRODUCT_PAYMENT_LINKS = {
-    PREMIUM_LICENSE: 'https://stripe.com',
-    PORTFOLIO_ASSET: 'https://stripe.com',
+    ARACHNID_RIDERS: 'https://buy.stripe.com/5kQaEXbCTan3gvXgA1grS01',
+    FUTURE_TOO_LATE: 'https://buy.stripe.com/cNifZh9uL8eV5Rj1F7grS00'
 };
 
 /**
