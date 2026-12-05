@@ -6,11 +6,12 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 const DELIVERABLES = {
     arachnid: {
-        fileName: 'ArachnidRiders.png',
+        fileName: 'ArachnidRiders-8f92a.png',
         discordUrl: 'https://discord.gg/M3fY3uXQAM'
     },
     ftl: {
-        fileName: 'FutureTooLate.png',
+        fileName: 'FTLPromoArt_AlienGirl-s2353d.png',
+        fileName: 'FTLPromoArt_RobotGirl-d2353s.png',
         discordUrl: 'https://discord.gg/M3fY3uXQAM'
     }
 };

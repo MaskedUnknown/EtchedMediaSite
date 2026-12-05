@@ -11,6 +11,9 @@ const STRIPE_PUBLISHABLE_KEY = 'pk_test_replace_with_your_actual_key';
  * Maps your site products to Stripe's hosted Payment Links
  * In a standard setup, you generate these directly in your Stripe Dashboard.
  */
+
+
+// Product payment link array
 const PRODUCT_PAYMENT_LINKS = {
     ARACHNID_RIDERS: 'https://buy.stripe.com/5kQaEXbCTan3gvXgA1grS01',
     FUTURE_TOO_LATE: 'https://buy.stripe.com/cNifZh9uL8eV5Rj1F7grS00'
