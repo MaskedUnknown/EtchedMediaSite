@@ -29,12 +29,19 @@ function App() {
                 if (data?.verified) {
                     setReward(data);
                     window.history.replaceState({}, '', window.location.pathname);
-                    const link = document.createElement('a');
-                    link.href = data.downloadUrl;
-                    link.click();
+
+                    const urls = data.downloadUrls || [data.downloadUrl];
+                    urls.forEach((url, index) => {
+                        setTimeout(() => {
+                            const link = document.createElement('a');
+                            link.href = url;
+                            link.click();
+                        }, index * 300);
+                    });
                 }
             });
     }, []);
+
 
 
     const toggleTheme = () => {
@@ -227,9 +234,13 @@ function App() {
                         >
                             Join Official Discord Server
                         </DynamicButton>
-                        <a href={reward.downloadUrl} style={{ fontSize: '0.85rem', textAlign: 'center' }}>
-                            Click here to redownload file if it didn&apos;t start
-                        </a>
+                        {(reward.downloadUrls || [reward.downloadUrl]).map((url, idx, arr) => (
+                            <a key={url} href={url} style={{ fontSize: '0.85rem', textAlign: 'center' }}>
+                                {arr.length > 1
+                                    ? `Click here to redownload Artwork #${idx + 1}`
+                                    : "Click here to redownload file if it didn't start"}
+                            </a>
+                        ))}
                     </div>
                 </WindowContainer>
             )}

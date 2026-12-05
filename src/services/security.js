@@ -15,10 +15,13 @@ export const sanitizeInput = (text) => {
 
 // 2. Origin Check (Ensures payment/critical widgets only proceed on your allowed domain)
 export const isSecureOrigin = () => {
-    const allowedOrigins = ['localhost', '127.0.0.1', 'etchedmediasite.netlify.app'];
-    const currentHostname = window.location.hostname;
-
-    return allowedOrigins.includes(currentHostname);
+    const hostname = window.location.hostname;
+    return (
+        hostname === 'localhost' ||
+        hostname === '127.0.0.1' ||
+        hostname === 'etchedmediasite.netlify.app' ||
+        hostname.endsWith('.netlify.live') // Temporary for local tunnel testing
+    );
 };
 
 // 3. Simple Integrity Logger
